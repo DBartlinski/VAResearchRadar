@@ -1,40 +1,40 @@
 {
-  "started": "2026-11-30T23:55:29",
+  "started": "2026-12-01T07:33:36",
   "start_date": "2026-10-01",
   "sources": {
     "pubmed": {
-      "records": 1133,
-      "since": "2026-10-16"
+      "records": 1125,
+      "since": "2026-10-17"
     },
     "openalex": {
-      "records": 1549,
-      "since": "2026-10-16",
+      "records": 1581,
+      "since": "2026-10-17",
       "resolved": {
         "institutions": [],
         "funders": []
       }
     },
     "crossref": {
-      "records": 1016,
-      "since": "2026-10-16"
+      "records": 1090,
+      "since": "2026-10-17"
     }
   },
   "warnings": [],
-  "total": 2847,
-  "new": 20,
+  "total": 2928,
+  "new": 81,
   "tiers": {
-    "High": 405,
-    "Medium": 649,
-    "Low": 1793
+    "High": 427,
+    "Medium": 666,
+    "Low": 1835
   },
   "journal_tiers": {
-    "Top": 198,
-    "Mid": 600,
-    "Lower": 1713,
-    "Preprint": 254,
-    "Not rated": 82
+    "Top": 209,
+    "Mid": 616,
+    "Lower": 1762,
+    "Preprint": 258,
+    "Not rated": 83
   },
-  "finished": "2026-11-30T23:58:01",
+  "finished": "2026-12-01T07:39:36",
   "scoring": {
     "tiers": {
       "high": 45,
@@ -47,6 +47,44 @@
         "military",
         "service member*",
         "servicemember*"
+      ]
+    },
+    "negative_visibility": {
+      "weight": 50,
+      "keywords": [
+        "whistleblow*",
+        "retaliat*",
+        "patient harm",
+        "preventable death*",
+        "preventable harm",
+        "medical error*",
+        "diagnostic error*",
+        "never event*",
+        "wrong-site",
+        "patient safety event*",
+        "delay* in care",
+        "delayed care",
+        "excess mortality",
+        "excess death*",
+        "substandard care",
+        "poor quality of care",
+        "quality of care deficienc*",
+        "care deficienc*",
+        "access problem*",
+        "long wait*",
+        "failure to follow up",
+        "lost to follow-up after",
+        "malpractice",
+        "negligen*",
+        "sexual harassment",
+        "staff shortage*",
+        "understaffing",
+        "VA scandal",
+        "Phoenix VA",
+        "wait-time manipulation",
+        "denied claim*",
+        "claim denial*",
+        "disability claim* denial*"
       ]
     },
     "topics": [

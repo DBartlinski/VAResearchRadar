@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-01T07:33:36",
+  "started": "2026-12-01T12:39:57",
   "start_date": "2026-10-01",
   "sources": {
     "pubmed": {
@@ -21,7 +21,7 @@
   },
   "warnings": [],
   "total": 2928,
-  "new": 81,
+  "new": 0,
   "tiers": {
     "High": 427,
     "Medium": 666,
@@ -34,7 +34,7 @@
     "Preprint": 258,
     "Not rated": 83
   },
-  "finished": "2026-12-01T07:39:36",
+  "finished": "2026-12-01T12:46:21",
   "scoring": {
     "tiers": {
       "high": 45,

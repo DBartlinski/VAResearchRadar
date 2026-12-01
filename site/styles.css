@@ -44,6 +44,9 @@ button.link { border: 0; background: none; color: var(--blue); padding: 4px 0; t
 .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .actions .label { color: #c9d3df; font-size: 13px; }
 .divider { width: 1px; height: 24px; background: #3d5a80; margin: 0 8px; }
+.runtotal { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.runtotal .num { font: 700 32px/1 "Bitter", Georgia, serif; color: #fdb81e; }
+.runtotal .lbl { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #dce4ef; margin-top: 2px; }
 .status { margin: 12px 24px 0; padding: 10px 14px; border-radius: 6px; background: #e7f6f8; border: 1px solid #99deea; white-space: pre-wrap; }
 .status.error { background: #fdf0ef; border-color: #f2a39b; }
 
@@ -106,6 +109,9 @@ button.link { border: 0; background: none; color: var(--blue); padding: 4px 0; t
 .card.High { border-left-color: var(--high); }
 .card.Medium { border-left-color: var(--medium); }
 .card.flagged { background: #fffbea; }
+.card.negative { border-left-color: #b50909; background: #fff5f5; }
+.card.negative.flagged { background: #fff0e0; }
+.tag.neg { background: #b50909; color: #fff; font-weight: 600; }
 .flag { border: 0; background: none; font-size: 20px; line-height: 1; padding: 0; color: #a9aeb1; align-self: start; }
 .flag[aria-pressed=true] { color: #e5a000; }
 .card-title { font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }

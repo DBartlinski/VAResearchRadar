@@ -21,6 +21,8 @@ class Scorer:
         self.designs = [(d["name"], d["weight"], _keyword_regex(d["keywords"])) for d in scoring_cfg["study_designs"]]
         vt = scoring_cfg["veteran_in_title"]
         self.veteran_title = (vt["weight"], _keyword_regex(vt["keywords"]))
+        nv = scoring_cfg.get("negative_visibility")
+        self.negative = (nv["weight"], _keyword_regex(nv["keywords"])) if nv else None
 
     def score(self, r):
         c = self.cfg
@@ -45,6 +47,11 @@ class Scorer:
         weight, rx = self.veteran_title
         if rx.search(title):
             bump(weight, "Veterans/military in title")
+
+        negative_hit = False
+        if self.negative and self.negative[1].search(text):
+            bump(self.negative[0], "Potentially negative for VA (high visibility)")
+            negative_hit = True
 
         jt = c["journal_tiers"]
         if r.get("journal_tier") == "Top":
@@ -79,5 +86,5 @@ class Scorer:
             bump(p["non_health"], "No health/veteran signals")
 
         tiers = c["tiers"]
-        tier = "High" if total >= tiers["high"] else "Medium" if total >= tiers["medium"] else "Low"
+        tier = "High" if negative_hit or total >= tiers["high"] else "Medium" if total >= tiers["medium"] else "Low"
         return total, tier, reasons

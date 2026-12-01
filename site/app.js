@@ -97,7 +97,8 @@ function renderMeta() {
     return;
   }
   const when = m.finished ? new Date(m.finished).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "";
-  $("meta").textContent = `Last refreshed ${when} · ${m.total ?? 0} publications since ${fmtDate(m.start_date)}`;
+  $("meta").textContent = `Last refreshed ${when} · since ${fmtDate(m.start_date)}`;
+  $("runTotal").textContent = (m.total ?? state.all.length).toLocaleString("en-US");
   if (m.warnings?.length) showStatus("Notes from last refresh:\n• " + m.warnings.join("\n• "), true);
   renderMethod(m.scoring);
 }
@@ -144,6 +145,11 @@ function renderMethod(s) {
       <span><span class="dot Low"></span> <strong>Low</strong>: below ${s.tiers.medium}</span>
     </div>
     <p>Open any publication to see exactly which signals it matched under “Why it was flagged”.</p>
+    ${s.negative_visibility ? `<p><span class="tag neg">⚠ Potentially negative for VA</span> Publications whose title, abstract or MeSH terms match any of the
+      terms listed in the table below (for example whistleblower, patient harm, preventable death, malpractice) get
+      +${s.negative_visibility.weight} points and are always placed in <strong>High</strong>, regardless of total score,
+      so they get high visibility. They are marked with this red badge and a red card border. Matching is by keyword only
+      and cannot judge tone, so some papers may be flagged that are not actually critical of VA.</p>` : ""}
 
     <div class="grid2">
       <div>
@@ -168,6 +174,7 @@ function renderMethod(s) {
           <tr>${pts(s.funding.ord_funded)}<td>Funded by VA Office of Research and Development (BLR&amp;D, CSR&amp;D, HSR&amp;D, RR&amp;D, CSP)</td></tr>
           <tr>${pts(s.funding.va_funded_only)}<td>VA funded, but not identified as ORD</td></tr>
           <tr>${pts(vt.weight)}<td>Veterans or military in the title<div class="kw">${keywordText(vt.keywords)}</div></td></tr>
+          ${s.negative_visibility ? `<tr>${pts(s.negative_visibility.weight)}<td>Potentially negative for VA (always High, for visibility)<div class="kw">${keywordText(s.negative_visibility.keywords)}</div></td></tr>` : ""}
           <tr>${pts(s.other.open_access)}<td>Open access</td></tr>
           <tr>${pts(s.other.cited_5_plus)}<td>Already cited 5 or more times</td></tr>
         </table>
@@ -263,12 +270,17 @@ function previewText(abstract) {
   return text.length > 480 ? text.slice(0, 477).replace(/\s+\S*$/, "") + "…" : text;
 }
 
+function isNegative(r) {
+  return (r.score_reasons || []).some((x) => x.includes("Potentially negative for VA"));
+}
+
 function cardHtml(r) {
   const flagged = state.flags.has(r.key);
   const tags = [];
   if (r.added === state.latestDay) tags.push('<span class="tag new">NEW</span>');
   if (r.journal_tier === "Preprint") tags.push('<span class="tag preprint">PREPRINT · not peer reviewed</span>');
   if (r.retraction) tags.push('<span class="tag warn">Retraction / notice</span>');
+  if (isNegative(r)) tags.unshift('<span class="tag neg">⚠ Potentially negative for VA</span>');
   if (r.ord_funded) (r.ord_services || []).forEach((s) => tags.push(`<span class="tag ord">ORD · ${esc(s)}</span>`));
   else if (r.va_funded) tags.push('<span class="tag va">VA funded</span>');
   topicChips(r).forEach((t) => tags.push(`<span class="tag topic">${esc(t)}</span>`));
@@ -281,7 +293,7 @@ function cardHtml(r) {
   const preview = previewText(r.abstract);
 
   return `
-    <article class="card ${esc(r.tier)}${flagged ? " flagged" : ""}" data-key="${esc(r.key)}">
+    <article class="card ${esc(r.tier)}${flagged ? " flagged" : ""}${isNegative(r) ? " negative" : ""}" data-key="${esc(r.key)}">
       <button class="flag" aria-pressed="${flagged}" title="${flagged ? "Unflag" : "Flag for follow-up"}">${flagged ? "★" : "☆"}</button>
       <div>
         <div class="card-title">${esc(r.title || "(untitled)")}</div>

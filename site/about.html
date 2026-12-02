@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About VA Research Radar</title>
+<style>
+:root { --navy:#112e51; --blue:#0071bb; --border:#dfe1e2; --bg:#f3f4f6; --muted:#5c6670; --text:#1b1b1b; --gold:#fdb81e; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; font: 16px/1.6 "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--text); background: var(--bg); }
+header { background: var(--navy); color: #fff; padding: 24px; border-bottom: 4px solid var(--gold); }
+header .in, .wrap, footer .in { max-width: 1100px; margin: 0 auto; }
+header .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+header h1 { margin: 2px 0 6px; font-size: 30px; }
+header p { margin: 0; max-width: 46rem; color: #dfe1e2; }
+header a { color: #fff; font-size: 14px; }
+.wrap { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 24px; }
+nav { position: sticky; top: 16px; align-self: start; font-size: 15px; }
+nav h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { display: block; padding: 5px 10px; color: var(--text); text-decoration: none; border-left: 3px solid transparent; }
+nav a:hover { color: var(--blue); border-left-color: var(--blue); background: #fff; }
+main { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 28px 28px; min-width: 0; }
+section { padding-top: 12px; }
+h2 { color: var(--navy); font-size: 22px; margin: 28px 0 6px; padding-top: 20px; border-top: 1px solid var(--border); }
+section:first-child h2 { border-top: 0; padding-top: 0; }
+h3 { color: var(--navy); font-size: 16px; margin: 20px 0 4px; }
+p, li { max-width: 46rem; }
+a { color: var(--blue); }
+code { font: .9em Consolas, "Courier New", monospace; background: var(--bg); padding: 1px 5px; border-radius: 3px; }
+pre { background: #1b1b1b; color: #f0f0f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; }
+pre code { background: none; padding: 0; color: inherit; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--bg); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.note { border-left: 6px solid var(--gold); background: #fff8e1; padding: 10px 16px; margin: 14px 0; max-width: 46rem; }
+.note p { margin: 4px 0; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps > li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; text-align: center; line-height: 28px; }
+.steps pre { margin: 8px 0 0; }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: 14px; }
+.flow span { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+.flow i { color: var(--muted); font-style: normal; }
+footer { padding: 8px 24px 32px; font-size: 13px; color: var(--muted); }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } main { padding: 8px 16px 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <div class="eyebrow">U.S. Department of Veterans Affairs</div>
+    <h1>About VA Research Radar</h1>
+    <p>What the tool is, how to read it, how it works behind the scenes,.</p>
+    <p style="margin-top:8px"><a href="./">&larr; Back to the dashboard</a></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#what">What it is</a></li>
+      <li><a href="#use">How to use it</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#scoring">Scoring in brief</a></li>
+      <li><a href="#process">Update and release process</a></li>
+      <li><a href="#dev">Developer notes</a></li>
+      <li><a href="#limits">Known limits</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="what">
+      <h2>What it is</h2>
+      <p>VA Research Radar is a daily dashboard of newly published Veterans Affairs research. It gathers publications from three public sources, removes duplicates, works out whether VA or ORD funding is involved, and ranks each item by how newsworthy it is likely to be. The goal is to help communications and research staff spot the work worth sharing, every day, without searching by hand.</p>
+      <p>It is a static website. There is no server or login: a scheduled job rebuilds the data files and publishes them with the page.</p>
+    </section>
+
+    <section id="use">
+      <h2>How to use it</h2>
+      <ol>
+        <li><strong>Pick a day.</strong> The <em>Added</em> pills show when the tool first found each publication. Choose a recent day to see only what is new.</li>
+        <li><strong>Scan by newsworthiness.</strong> Items are grouped High, Medium and Low. Start with High.</li>
+        <li><strong>Narrow with filters.</strong> Use journal tier, VA or ORD funding, ORD service (BLR&amp;D, CSR&amp;D, HSR&amp;D, RR&amp;D, CSP), source, and publication date. Conference abstracts, errata, letters and editorials are hidden by default.</li>
+        <li><strong>Search.</strong> The search box covers titles, abstracts, authors, journals and funding text.</li>
+        <li><strong>Open a record.</strong> Click an item for its details and the exact reasons behind its score.</li>
+        <li><strong>Export.</strong> <em>Export current view (CSV)</em> downloads whatever is currently filtered and sorted.</li>
+      </ol>
+      <p>The line under the title shows when data was last refreshed and the date the tool starts counting from.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="flow">
+        <span>PubMed</span><i>+</i><span>OpenAlex</span><i>+</i><span>Crossref</span><i>&rarr;</i>
+        <span>Merge duplicates</span><i>&rarr;</i><span>Classify funding</span><i>&rarr;</i>
+        <span>Score</span><i>&rarr;</i><span>Publish</span>
+      </div>
+      <table>
+        <thead><tr><th>Step</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Collect</td><td>Each source is queried for the last 45 days (never earlier than the start date). PubMed uses VA affiliation and grant searches. OpenAlex uses the VA institution and funder IDs. Crossref uses the VA funder DOI and affiliation text, which catches conference abstracts and journals the others miss.</td></tr>
+          <tr><td>Merge</td><td>Records are matched across sources by DOI and PMID and combined into one entry. Missing abstracts are back-filled from PubMed.</td></tr>
+          <tr><td>Classify funding</td><td>Each record is marked VA funded, ORD funded, and, where possible, which ORD service funded it.</td></tr>
+          <tr><td>Score</td><td>Topic, study design, journal tier, funding and penalty rules produce a point total, which maps to High, Medium or Low.</td></tr>
+          <tr><td>Store</td><td>Records go into a small database that remembers when each item was first seen. This powers the <em>Added</em> day pills.</td></tr>
+          <tr><td>Publish</td><td>JSON data files are written next to the page and deployed to GitHub Pages.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="scoring">
+      <h2>Scoring in brief</h2>
+      <p>A total of 45 or more is High and 25 or more is Medium. Points come from VA priority topics (for example suicide prevention, toxic exposures, the Million Veteran Program, PTSD, homelessness), strong study designs (randomized trials, meta-analyses, Cooperative Studies Program), journal standing, and ORD funding. Points are subtracted for preprints, conference abstracts, editorials, errata, retractions and non-health content. The full, current table is in the <a href="./#method">How scoring works</a> section of the dashboard, and it is generated from the same configuration the tool uses.</p>
+    </section>
+
+    <section id="process">
+      <h2>Update and release process</h2>
+      <table>
+        <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Daily refresh</td><td>GitHub Actions workflow <strong>Refresh data and deploy site</strong> runs every day at 11:00 UTC.</td></tr>
+          <tr><td>Manual refresh</td><td>Actions tab, choose the workflow, <em>Run workflow</em>.</td></tr>
+          <tr><td>Code or page changes</td><td>Pushing changes under <code>site/</code>, <code>vadaily/</code> or <code>config/</code> to <code>main</code> redeploys automatically.</td></tr>
+          <tr><td>Data commits</td><td>The workflow commits <code>site/data</code> and <code>data/vadaily.db</code> as &ldquo;Refresh data&rdquo;. Always <code>git pull --rebase</code> before you push.</td></tr>
+          <tr><td>Tuning scores</td><td>Edit weights and keywords in <code>config/settings.yaml</code> and push. The next run rescored everything.</td></tr>
+        </tbody>
+      </table>
+      <p>More setup and troubleshooting detail is in the <a href="admin.html">administrator guide</a>.</p>
+    </section>
+
+    <section id="dev">
+      <h2>Developer notes</h2>
+      <h3>Layout</h3>
+      <table>
+        <thead><tr><th>Path</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>vadaily/</code></td><td>Pipeline: <code>sources/</code> (PubMed, OpenAlex, Crossref), <code>records.py</code> (merge), <code>funding.py</code>, <code>journals.py</code>, <code>scoring.py</code>, <code>store.py</code>, <code>pipeline.py</code>.</td></tr>
+          <tr><td><code>config/settings.yaml</code></td><td>All settings: start date, queries, source IDs, scoring rules.</td></tr>
+          <tr><td><code>site/</code></td><td>Static front end (<code>index.html</code>, <code>app.js</code>, <code>styles.css</code>) and generated <code>site/data/</code>.</td></tr>
+          <tr><td><code>compare/</code></td><td>Local tool that compares the Radar against Dimensions exports to find coverage gaps.</td></tr>
+          <tr><td><code>qc/</code>, <code>reports/</code></td><td>Quality-control scripts and their reports.</td></tr>
+          <tr><td><code>tests/</code></td><td>Automated tests.</td></tr>
+        </tbody>
+      </table>
+      <h3>Run it locally</h3>
+<pre><code>pip install -r requirements.txt
+python -m vadaily.pipeline
+python -m http.server 8000 --directory site
+python -m pytest -q</code></pre>
+      <h3>Good to know</h3>
+      <ul>
+        <li>Optional environment variables: <code>OPENALEX_API_KEY</code> (cursor paging) and <code>NCBI_API_KEY</code> (higher PubMed rate limit). Set <code>contact_email</code> in the config for polite API use.</li>
+        <li>If one source fails, the run continues with the others and records a warning in <code>meta.json</code>.</li>
+        <li>Journal tier uses OpenAlex 2-year mean citedness, cached in the database, with name overrides in the config.</li>
+        <li>In scoring keywords, a trailing <code>*</code> is a wildcard and a <code>re:</code> prefix means a raw regular expression.</li>
+        <li>The dashboard reads <code>site/data/publications.json</code> and <code>meta.json</code> directly in the browser. There is no build step for the front end.</li>
+      </ul>
+    </section>
+
+    <section id="limits">
+      <h2>Known limits</h2>
+      <ul>
+        <li>Newsworthiness is a keyword and metadata heuristic, not a judgment of quality. Use it to prioritize reading, not to replace it.</li>
+        <li>Funding attribution depends on what each source reports, so some ORD-funded work may show as VA funded or unidentified.</li>
+        <li>Coverage depends on VA affiliation text and funder IDs in the sources. A record with neither may be missed.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in"><a href="./">VA Research Radar</a> &middot; <a href="admin.html">Administrator guide</a></div></footer>
+</body>
+</html>

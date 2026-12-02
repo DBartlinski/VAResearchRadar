@@ -176,3 +176,7 @@ button.link { border: 0; background: none; color: var(--blue); padding: 4px 0; t
 .method .kw { color: var(--muted); font-size: 13px; }
 .method .tierline { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
 .method .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 28px; }
+
+.foot { text-align: center; padding: 8px 24px 28px; font-size: 12px; }
+.foot a { color: var(--muted); text-decoration: none; opacity: .75; }
+.foot a:hover { opacity: 1; text-decoration: underline; }

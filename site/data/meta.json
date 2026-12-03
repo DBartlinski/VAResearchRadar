@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-03T13:07:31",
+  "started": "2026-12-03T11:02:48",
   "start_date": "2026-10-01",
   "sources": {
     "pubmed": {
@@ -15,26 +15,26 @@
       }
     },
     "crossref": {
-      "records": 1213,
+      "records": 1216,
       "since": "2026-10-19"
     }
   },
   "warnings": [],
-  "total": 3117,
-  "new": 137,
+  "total": 3121,
+  "new": 141,
   "tiers": {
     "High": 443,
-    "Medium": 694,
-    "Low": 1980
+    "Medium": 695,
+    "Low": 1983
   },
   "journal_tiers": {
     "Top": 220,
-    "Mid": 646,
-    "Lower": 1894,
+    "Mid": 648,
+    "Lower": 1896,
     "Preprint": 266,
     "Not rated": 91
   },
-  "finished": "2026-12-03T13:12:21",
+  "finished": "2026-12-03T11:05:15",
   "scoring": {
     "tiers": {
       "high": 45,
@@ -80,11 +80,12 @@
         "staff shortage*",
         "understaffing",
         "VA scandal",
-        "Phoenix VA",
         "wait-time manipulation",
         "denied claim*",
         "claim denial*",
-        "disability claim* denial*"
+        "disability claim* denial*",
+        "below average",
+        "animal research"
       ]
     },
     "topics": [

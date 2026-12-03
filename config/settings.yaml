@@ -46,7 +46,7 @@ scoring:
   # Records that may reflect poorly on VA are always scored High for visibility.
   negative_visibility:
     weight: 50
-    keywords: ["whistleblow*", "retaliat*", "patient harm", "preventable death*", "preventable harm", "medical error*", "diagnostic error*", "never event*", "wrong-site", "patient safety event*", "delay* in care", "delayed care", "excess mortality", "excess death*", "substandard care", "poor quality of care", "quality of care deficienc*", "care deficienc*", "access problem*", "long wait*", "failure to follow up", "lost to follow-up after", "malpractice", "negligen*", "sexual harassment", "staff shortage*", "understaffing", "VA scandal", "Phoenix VA", "wait-time manipulation", "denied claim*", "claim denial*", "disability claim* denial*"]
+    keywords: ["whistleblow*", "retaliat*", "patient harm", "preventable death*", "preventable harm", "medical error*", "diagnostic error*", "never event*", "wrong-site", "patient safety event*", "delay* in care", "delayed care", "excess mortality", "excess death*", "substandard care", "poor quality of care", "quality of care deficienc*", "care deficienc*", "access problem*", "long wait*", "failure to follow up", "lost to follow-up after", "malpractice", "negligen*", "sexual harassment", "staff shortage*", "understaffing", "VA scandal", "wait-time manipulation", "denied claim*", "claim denial*", "disability claim* denial*", "below average", "animal research"]
 
   topics:
     - name: Suicide prevention

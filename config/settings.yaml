@@ -46,7 +46,7 @@ scoring:
   # Records that may reflect poorly on VA are always scored High for visibility.
   negative_visibility:
     weight: 50
-    keywords: ["whistleblow*", "retaliat*", "patient harm", "preventable death*", "preventable harm", "medical error*", "diagnostic error*", "never event*", "wrong-site", "patient safety event*", "delay* in care", "delayed care", "excess mortality", "excess death*", "substandard care", "poor quality of care", "quality of care deficienc*", "care deficienc*", "access problem*", "long wait*", "failure to follow up", "lost to follow-up after", "malpractice", "negligen*", "sexual harassment", "staff shortage*", "understaffing", "VA scandal", "wait-time manipulation", "denied claim*", "claim denial*", "disability claim* denial*", "below average", "animal research"]
+    keywords: ["whistleblow*", "retaliat*", "patient harm", "preventable death*", "preventable harm", "medical error*", "diagnostic error*", "never event*", "wrong-site", "patient safety event*", "delay* in care", "delayed care", "excess mortality", "excess death*", "substandard care", "poor quality of care", "quality of care deficienc*", "care deficienc*", "access problem*", "long wait*", "failure to follow up", "lost to follow-up after", "malpractice", "negligen*", "sexual harassment", "staff shortage*", "understaffing", "VA scandal", "wait-time manipulation", "denied claim*", "claim denial*", "disability claim* denial*", "harassment", "burnout", "below average", "animal research", "animal testing", "animal experiment*", "nonhuman primate*", "canine research", "primate research", "dog lab*", "cat experiment*", "feline research", "feline experiment*", "feline model*"]
 
   topics:
     - name: Suicide prevention
@@ -90,7 +90,10 @@ scoring:
       keywords: ["GLP-1*", "semaglutide", "tirzepatide", "liraglutide", "dulaglutide", "exenatide", "heart failure"]
     - name: AI and digital health
       weight: 20
-      keywords: ["AI", "synthetic intelligence", "artificial intelligence", "machine learning", "deep learning", "large language model*", "ChatGPT", "telehealth", "telemedicine", "telemental health"]
+      keywords: ["AI", "synthetic intelligence", "artificial intelligence", "machine learning", "deep learning", "large language model*", "ChatGPT", "super intelligence", "superintelligence", "telehealth", "telemedicine", "telemental health"]
+    - name: Electronic health record modernization
+      weight: 20
+      keywords: ["electronic health record modernization", "EHR modernization", "EHRM", "Federal Electronic Health Record", "Oracle Health", "Oracle Cerner", "Cerner"]
     - name: Cancer
       weight: 20
       keywords: ["cancer*", "oncolog*", "carcinoma*", "lymphoma", "leukemia", "melanoma", "sarcoma", "myeloma", "tumor*", "neoplasm*", "chemotherapy", "immunotherapy", "radiotherapy"]
@@ -105,7 +108,7 @@ scoring:
       keywords: ["caregiver*"]
     - name: Rural health
       weight: 20
-      keywords: ["rural", "rurality", "urban-rural", "Appalachia", "drive time", "travel distance", "distance to care"]
+      keywords: ["rural", "rurality", "urban-rural", "Appalachia", "drive time", "travel distance", "distance to care", "telehealth", "teleconference*", "virtual"]
     - name: Community care and access
       weight: 20
       keywords: ["community care", "Community Care Network", "MISSION Act", "Choice Act", "non-VA care", "purchased care", "wait time*"]
@@ -116,7 +119,7 @@ scoring:
       weight: 15
       keywords: ["re:\\brandomi[sz]ed (?:controlled |clinical )?trial", "re:\\bcluster[- ]randomi[sz]ed", "RCT"]
     - name: Meta-analysis / systematic review
-      weight: 8
+      weight: 3
       keywords: ["meta-analys*", "systematic review"]
     - name: Cooperative Studies Program
       weight: 10

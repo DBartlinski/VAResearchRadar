@@ -39,6 +39,7 @@ button.link { border: 0; background: none; color: var(--blue); padding: 4px 0; t
 .topbar .toplink { color: #fff; }
 .card-affil { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 .card-affil strong { color: var(--text); font-weight: 600; }
+.card-affil.weak strong { font-weight: 400; font-style: italic; }
 .affils { padding-left: 22px; font-size: 13px; margin: 4px 0; }
 .affils li { margin-bottom: 3px; }
 .actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }

@@ -274,7 +274,26 @@ function isNegative(r) {
   return (r.score_reasons || []).some((x) => x.includes("Potentially negative for VA"));
 }
 
+const VA_WORDS_RE = /veterans\s+affairs|veterans\s+health|veterans\s+administration|department\s+of\s+veterans|\bveterans?\s+(?:hospital|medical|home)/i;
+const VA_ABBR_RE = /\bVAMC\b|\bVAHCS\b|\bVHA\b|\bVISN\b|\bQUERI\b|\bVA\s+(?:[A-Z][\w.&-]*\s+){0,4}(?:Health|Medical|Med|Hospital|Healthcare|Center|Centre|Cntr|System|Research|Program)|\b[A-Z][\w.]+\s+VA\b/;
+const isVa = (s) => VA_WORDS_RE.test(s) || VA_ABBR_RE.test(s);
+
+// Explains the VA connection when there is no VA funding or VA-affiliated first author to show.
+function vaLink(r) {
+  if (r.va_funded || r.first_va_author) return null;
+  const orgs = [r.research_orgs, r.affiliations].flatMap((s) => (s || "").split(";")).map((s) => s.trim().replace(/[\s,.;]+$/, ""));
+  const org = orgs.find((s) => s && isVa(s));
+  if (org) return { text: `VA-affiliated author: ${org.length > 140 ? org.slice(0, 139) + "…" : org}`, direct: true };
+  const fields = [["title", r.title], ["abstract", r.abstract], ["funding statement", r.funding_text], ["acknowledgements", r.acknowledgements]];
+  const hit = fields.find(([, v]) => v && isVa(v));
+  if (hit) return { text: `VA mentioned in ${hit[0]}`, direct: true };
+  if (r.va_affiliated) return { text: "VA affiliation listed among authors' institutions", direct: true };
+  if (/\bveterans?\b|\bmilitary\b/i.test(`${r.title || ""} ${r.mesh_terms || ""}`)) return { text: "Veteran/military population (no VA funding or affiliation found)", direct: false };
+  return { text: "No direct VA link found; surfaced by topic match", direct: false };
+}
+
 function cardHtml(r) {
+  const vl = vaLink(r);
   const flagged = state.flags.has(r.key);
   const tags = [];
   if (r.added === state.latestDay) tags.push('<span class="tag new">NEW</span>');
@@ -299,6 +318,7 @@ function cardHtml(r) {
         <div class="card-title">${esc(r.title || "(untitled)")}</div>
         <div class="card-meta"><span class="jt ${jtClass(r.journal_tier)}">${esc(jtLabel(r.journal_tier))}</span> ${meta}</div>
         ${r.first_va_author ? `<div class="card-affil" title="${esc(r.first_va_author.cleaned ? "First VA-affiliated author" : "First VA-affiliated author (affiliation shown as published)")}">First VA author: <strong>${esc(r.first_va_author.name)}</strong> · ${esc(r.first_va_author.facility)}</div>` : ""}
+        ${vl ? `<div class="card-affil${vl.direct ? "" : " weak"}">VA link: <strong>${esc(vl.text)}</strong></div>` : ""}
         ${preview ? `<p class="card-preview">${esc(preview)}</p>` : ""}
         <div class="card-tags">${tags.join("")}</div>
       </div>
@@ -387,6 +407,7 @@ function showDetail(r) {
       <dt>Type</dt><dd>${esc(r.doc_type || r.pub_type || "–")}</dd>
       <dt>Funding</dt><dd>${funding}</dd>
       <dt>VA affiliated</dt><dd>${r.va_affiliated ? "Yes" : "No"}</dd>
+      ${vaLink(r) ? `<dt>VA link</dt><dd>${esc(vaLink(r).text)}</dd>` : ""}
     </dl>
     <h3>Why it was flagged</h3>
     <ul>${(r.score_reasons || []).map((s) => `<li>${esc(s)}</li>`).join("") || "<li>No signals</li>"}</ul>

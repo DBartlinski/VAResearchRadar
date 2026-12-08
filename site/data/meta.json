@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-08T14:33:49",
+  "started": "2026-12-08T15:26:45",
   "start_date": "2026-10-01",
   "sources": {
     "pubmed": {
@@ -15,26 +15,26 @@
       }
     },
     "crossref": {
-      "records": 1214,
+      "records": 1215,
       "since": "2026-10-24"
     }
   },
   "warnings": [],
-  "total": 3357,
-  "new": 50,
+  "total": 3358,
+  "new": 1,
   "tiers": {
-    "High": 515,
-    "Medium": 789,
-    "Low": 2053
+    "High": 534,
+    "Medium": 787,
+    "Low": 2037
   },
   "journal_tiers": {
     "Top": 282,
-    "Mid": 826,
+    "Mid": 827,
     "Lower": 1858,
     "Preprint": 285,
     "Not rated": 106
   },
-  "finished": "2026-12-08T14:39:00",
+  "finished": "2026-12-08T15:34:46",
   "scoring": {
     "tiers": {
       "high": 45,
@@ -84,8 +84,20 @@
         "denied claim*",
         "claim denial*",
         "disability claim* denial*",
+        "harassment",
+        "burnout",
         "below average",
-        "animal research"
+        "animal research",
+        "animal testing",
+        "animal experiment*",
+        "nonhuman primate*",
+        "canine research",
+        "primate research",
+        "dog lab*",
+        "cat experiment*",
+        "feline research",
+        "feline experiment*",
+        "feline model*"
       ]
     },
     "topics": [
@@ -287,9 +299,24 @@
           "deep learning",
           "large language model*",
           "ChatGPT",
+          "super intelligence",
+          "superintelligence",
           "telehealth",
           "telemedicine",
           "telemental health"
+        ]
+      },
+      {
+        "name": "Electronic health record modernization",
+        "weight": 20,
+        "keywords": [
+          "electronic health record modernization",
+          "EHR modernization",
+          "EHRM",
+          "Federal Electronic Health Record",
+          "Oracle Health",
+          "Oracle Cerner",
+          "Cerner"
         ]
       },
       {
@@ -348,7 +375,10 @@
           "Appalachia",
           "drive time",
           "travel distance",
-          "distance to care"
+          "distance to care",
+          "telehealth",
+          "teleconference*",
+          "virtual"
         ]
       },
       {
@@ -377,7 +407,7 @@
       },
       {
         "name": "Meta-analysis / systematic review",
-        "weight": 8,
+        "weight": 3,
         "keywords": [
           "meta-analys*",
           "systematic review"

@@ -1,40 +1,40 @@
 {
-  "started": "2026-12-12T03:57:31",
+  "started": "2026-12-13T02:34:15",
   "start_date": "2026-10-01",
   "sources": {
     "pubmed": {
-      "records": 1151,
-      "since": "2026-10-28"
+      "records": 1134,
+      "since": "2026-10-29"
     },
     "openalex": {
-      "records": 1749,
-      "since": "2026-10-28",
+      "records": 1804,
+      "since": "2026-10-29",
       "resolved": {
         "institutions": [],
         "funders": []
       }
     },
     "crossref": {
-      "records": 1266,
-      "since": "2026-10-28"
+      "records": 1250,
+      "since": "2026-10-29"
     }
   },
   "warnings": [],
-  "total": 3571,
-  "new": 70,
+  "total": 3635,
+  "new": 64,
   "tiers": {
-    "High": 577,
-    "Medium": 832,
-    "Low": 2162
+    "High": 586,
+    "Medium": 837,
+    "Low": 2212
   },
   "journal_tiers": {
-    "Top": 302,
-    "Mid": 882,
-    "Lower": 1974,
-    "Preprint": 301,
-    "Not rated": 112
+    "Top": 306,
+    "Mid": 892,
+    "Lower": 2015,
+    "Preprint": 305,
+    "Not rated": 117
   },
-  "finished": "2026-12-12T04:07:51",
+  "finished": "2026-12-13T02:43:51",
   "scoring": {
     "tiers": {
       "high": 45,
